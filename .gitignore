@@ -1,0 +1,19 @@
+# Secrets - never commit (real api_server credentials live here)
+config-server.json
+
+# Python
+.venv/
+__pycache__/
+
+# Freqtrade runtime artifacts
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+user_data/data/
+user_data/logs/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/plot/
+
+# macOS
+.DS_Store

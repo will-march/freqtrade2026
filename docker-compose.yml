@@ -1,0 +1,17 @@
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: freqtrade
+    restart: unless-stopped
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+      - "./config.json:/freqtrade/config.json"
+      - "./config-server.json:/freqtrade/config-server.json"
+    ports:
+      - "8080:8080"
+    command: >
+      trade
+      --config /freqtrade/config.json
+      --config /freqtrade/config-server.json
+      --strategy TSMomentumFutures
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
